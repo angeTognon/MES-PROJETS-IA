@@ -1,0 +1,18 @@
+# Configuration du dataset pour l'entraînement YOLOv8
+# Modifiez les chemins si nécessaire
+
+# Chemin de base du dataset (relatif à ce fichier)
+path: ./dataset
+
+# Chemins des dossiers d'entraînement et validation
+train: train/images
+val: val/images
+
+# Nombre de classes
+nc: 1
+
+# Noms des classes (une seule classe : casque)
+names:
+  0: helmet
+
+

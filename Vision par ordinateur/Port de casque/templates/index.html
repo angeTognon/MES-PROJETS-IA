@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détection de Port de Casque en Temps Réel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            background: #000;
+        }
+        
+        #videoStream {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .info-panel {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-panel h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .info-panel ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-panel li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 1.05em;
+        }
+        
+        .info-panel li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🪖 Détection de Port de Casque</h1>
+        <p class="subtitle">Système de détection en temps réel basé sur l'IA</p>
+        
+        <div class="video-container">
+            <img id="videoStream" src="{{ url_for('video_feed') }}" alt="Flux vidéo">
+        </div>
+        
+        <div id="status" class="status">
+            Système actif - Détection en cours...
+        </div>
+        
+        <div class="info-panel">
+            <h2>📋 Informations</h2>
+            <ul>
+                <li>Détection automatique des personnes dans le champ de vision</li>
+                <li>Analyse de la région de la tête pour identifier les casques</li>
+                <li>Alertes visuelles en cas d'absence de casque</li>
+                <li>Statistiques en temps réel affichées sur la vidéo</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Gérer les erreurs de chargement de l'image
+        const videoStream = document.getElementById('videoStream');
+        const status = document.getElementById('status');
+        
+        videoStream.onerror = function() {
+            status.textContent = 'Erreur: Impossible de charger le flux vidéo. Vérifiez que la caméra est connectée.';
+            status.className = 'status error';
+        };
+        
+        videoStream.onload = function() {
+            status.textContent = 'Système actif - Détection en cours...';
+            status.className = 'status';
+        };
+    </script>
+</body>
+</html>
+

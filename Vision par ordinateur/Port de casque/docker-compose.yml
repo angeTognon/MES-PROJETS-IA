@@ -1,0 +1,14 @@
+services:
+  helmet-detector:
+    build: .
+    container_name: helmet-detector-app
+    ports:
+      - "8080:5000"
+    volumes:
+      - .:/app
+    # Note: Sur macOS, l'accès direct à la caméra via /dev/video0 n'est pas disponible
+    # La caméra sera accessible via OpenCV dans le conteneur si Docker Desktop a les permissions
+    environment:
+      - FLASK_ENV=development
+    restart: unless-stopped
+
